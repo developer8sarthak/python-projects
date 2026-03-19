@@ -10,7 +10,7 @@ def spin():
     return results
 def print_row(row):
     print("|".join(row))
-def payout(row):
+def payout(row, bet):
     if row[0] == row[1] == row[2]:
         if row[0] == '🍎':
             return bet*3
@@ -22,8 +22,9 @@ def payout(row):
             return bet*4
         elif row[0] == '🍍':
             return bet*2
-        else:
-            return 0
+    else:
+        return 0
+    return 0
 def main():
     balance = 100
 
@@ -54,7 +55,7 @@ def main():
         pay = payout(row , bet)
 
         print(f"your payout was : ${pay}")
-        balance += pay
+        balance = balance + pay
         print(f"balance updated : ${balance}")
 
 if __name__ == '__main__':
